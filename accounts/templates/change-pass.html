@@ -1,0 +1,10 @@
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit"
+        style="padding: 10px 20px; border-radius: 8px; background-color: #4a90e2; color: white; border: none; cursor: pointer;">
+        Change Password
+    </button>
+</form>

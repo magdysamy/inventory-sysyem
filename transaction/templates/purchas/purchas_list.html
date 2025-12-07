@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block title %}
+Select Suplier
+{% endblock %}
+{% block content %}
+
+
+<div class="row" style="color: #575757; font-style: bold; font-size: 3rem;">
+  <div class="col-md-8">Purchases List</div>
+  <div class="col-md-4">
+    <div style="float:right;"> <a class="btn btn-success" href="{% url 'select_suplier' %}">New Incoming Stock</a>
+    </div>
+  </div>
+</div>
+
+<br>
+
+<table class="table table-css table-hover table-bordered">
+
+  <thead class="thead-dark align-middle">
+    <tr>
+      <th width="10%">Bill No.</th>
+      <th width="15%">Supplier</th>
+      <th width="15%">Stocks Purchased</th>
+      <th width="10%">Quantity Purchased</th>
+      <th width="15%">Total Purchased Price</th>
+      <th width="10%">Purchased Date</th>
+      <th width="25%">Actions</th>
+    </tr>
+  </thead>
+  {% if bills %}
+  <tbody>
+    {% for i in bills %}
+    <tr>
+      <td class="" style="font-size: .70rem;">
+        <p>{{i.billno}}</p>
+      </td>
+      <td class="">
+        <a href="#">purchase supplier</a> <br>
+        <small style="color: #909494">Ph No : {{i.suplier.phone}} </small>
+      </td>
+      <td class="align-middle">stock name <br></td>
+      <td class="align-middle">quantity<br></td>
+      <td class="align-middle">${{i.get_total_price}}</td>
+      <td class="align-middle">{{i.time}}</td>
+      <td class="align-middle"> <a href="{% url 'purchas_bill' i.billno  %}" class="btn btn-secondary btn-sm">View
+          Bill</a> <a href="{% url 'purchas_deleted' i.billno %}" class="btn btn-danger btn-sm">Delete Bill</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+
+</table>
+
+<div class="align-middle">
+  <a class="btn btn-outline-info mb-4" href="">First</a>
+  <a class="btn btn-outline-info mb-4" href="">Previous</a>
+  <a class="btn btn-info mb-4" href="">1</a>
+  <a class="btn btn-outline-info mb-4" href="">2</a>
+  <a class="btn btn-outline-info mb-4" href="">Next</a>
+  <a class="btn btn-outline-info mb-4" href="">Last</a>
+
+</div>
+{% else %}
+<!-- else -->
+
+<br><br><br><br><br><br><br><br>
+<div style="color: #575757; font-style: bold; font-size: 1.5rem; text-align: center;">The records are empty. Please try
+  adding some.</div>
+{% endif %}
+{% endblock content %}
